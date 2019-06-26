@@ -5,7 +5,7 @@ This is the first and Main chapter of the Instruction Manual for project YALLAH.
 
 YALLAH stands for **Yet Another Low-Level Agent Handler**.
 
-Main Open Source repository: <https://github.com/fnunnari/YALLAH>.
+Main Open Source repository: <https://github.com/yallah-team/YALLAH>.
 
 ## Description
 
@@ -21,7 +21,7 @@ The following people can take advantage of project YALLAH:
 
 ## Download and Installation
 
-Please, see the main project [README](https://github.com/fnunnari/YALLAH/blob/master/README.md) file.
+Please, see the main project [README](https://github.com/yallah-team/YALLAH/blob/master/README.md) file.
 
 ## Documentation / Wiki
 
@@ -38,6 +38,8 @@ The manual is divided in several sections:
 ## Some more details
 
 * For the creation of virtual characters, YALLAH relies on [Blender](https://www.blender.org/) and the [Manuel Bastioni Laboratory](http://www.manuelbastioni.com/) free add-on.
+  * IMPORTANT! Towards the end of 2018, the original author dropped the development. The follow-up is called MB-Lab and is available at the following git repo: <https://github.com/animate1978/MB-Lab>.
+  * The MB-Lab v1.6.1a, currently used for this project, is available for direct download at <https://github.com/NumesSanguis/FACSvatar/releases/download/v0.3.4-alpha-release/manuelbastionilab_161a.zip>.
 * A set of additional scripts customize the character to make it ready for use in a real-time engine like [Unity](https://unity3d.com/).
 * The generated character can be used in the Unity Engine. In this configuration the character can be integrated as Asset in any Unity project and deployed on most desktop, mobile, and web platforms.
 * _Features_, like eye-blinking, eye gaze, animated Text-to-speech (and others), can be enabled or disabled according to the needs (application domain, performance, ...)
