@@ -4,7 +4,7 @@ This document explains how import in Unity a character created in the main Autho
 
 ## Prerequisite
 
-[Download the YALLAH SDK](http://www.dfki.de/~fanu01/YALLAH/Releases/), extract the zip, and import the `YALLAH_Unity-yymmdd.unitypackage` package into your Unity project.
+Download the YALLAH SDK from <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn>, extract the zip, and import the `YALLAH_Unity-yymmdd.unitypackage` package into your Unity project.
 
 The package will add the following folder to your Assets:
 

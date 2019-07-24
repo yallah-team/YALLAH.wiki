@@ -36,12 +36,13 @@ Then, a set of scripts must be executed. Each script fixes a specific aspect of 
 
 (To learn how to install Blender addons, you can watch this video: <https://www.youtube.com/watch?v=5xqi_uyhQrM>)
 
-* Download the [YALLAH_SDK-yymmdd.zip](http://www.dfki.de/~fanu01/YALLAH/Releases) and extract it;
+From <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn>
+* Download the `YALLAH_SDK-yymmdd.zip` and extract it;
 * Install and enable the `yallah` Blender add-on.
 
   ![Yallah Addon](Pics/Blender-Screen%20Shot-YallahAddon.png "Yallah Addon")
 
-* Download the [YALLAH-Assets-YYMMDD.zip](http://www.dfki.de/~fanu01/YALLAH/Assets) if you want to provide your character with clothes and animations.
+* Download the `YALLAH-Assets-YYMMDD.zip` if you want to provide your character with clothes and animations.
 
 ## Choose a name
 
