@@ -9,6 +9,36 @@ The software architecture of YALLAH, together with a set of guidelines, allows d
 * The software architecture aims at supporting different real-time game engines.
 * (Under investigation) An automated mechanism to prevent or manage conflicts between functionalities.
 
+## Setting up the development environment
+
+First, clone the YALLAH project and its Wiki into one directory:
+
+```sh
+mkdir YALLAH-dev
+cd YALLAH-dev
+git clone https://github.com/yallah-team/YALLAH.git
+git clone https://github.com/yallah-team/YALLAH.wiki.git
+```
+
+Then, install all needed editors (many). We suggest the following tools:
+
+* Visual Studio Code to maintain this documentation: <https://code.visualstudio.com/>
+  * For MD formatting hints, you can use the markdownlint by David Anson: <https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint>
+* Blender 3D editor: <https://www.blender.org/>
+  * Currently supported v2.79
+  * Download a zipped version (no installer) and unpack the blender files into the BlenderExe/directory. See the BlenderExe/README.txt with instructions.
+* PyCharm for python (Blender plugin) editing. <https://www.jetbrains.com/pycharm/>
+  * Open a new project and set the root to the BlenderScripts/ dir
+  * Setup a new project interpreter using the python interpreter embedde in Blender (See the BlenderProjectTemplate project <https://github.com/fnunnari/BlenderProjectTemplate>, README section "Configure the python interpreter").
+  * In the project tree: BlenderScripts/addons -> right click -> Mark Directory as ... -> Sources Root
+* Unity 3D editor LTS: <https://unity3d.com/unity/qa/lts-releases>
+  * Currently suported 2018.4 LTS
+* The Blender add-on "ManuelBastioniLab"
+  * Version 1.6.1a. You can find a stored version here: <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn>
+
+
+
+
 ## Documentation
 
 The documentation is mantained in the [YALLAH wiki pages](https://github.com/fnunnari/YALLAH/wiki). The wiki pages can be downloaded locally as git repository at the address: https://github.com/fnunnari/YALLAH.wiki.git.
@@ -58,7 +88,7 @@ Advantages of this organization:
 
 ## Relationship with MBLab
 
-Thing to change when you update to a new version of MBLab
+This is a list of things to change when you update to a new version of MBLab
 
 * EyeGaze setup.
   * Blender: The script to Setup the eye bones contains the indices of two vertex for each of the eye balls.
