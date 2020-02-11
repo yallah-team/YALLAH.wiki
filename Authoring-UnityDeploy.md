@@ -212,6 +212,11 @@ The script `YALLAH/Scripts/tts/MaryTTSController.cs` uses [MaryTTS](http://mary.
 The controller sends the sentence text and gets back a WAV file and the _realized durations_ (a table with timecode-phoneme pairs).
 This architecture might introduce delays of the server is slow to respond. It is advised to install MaryTTS on your local machine if quick reactions to speech orders must be guaranteed.
 
+You can also specify `Additional HTTP Request Parameters`. See: <http://http://mary.dfki.de:59125/audioeffects>.
+For example:
+
+    &effect_Volume_selected=on&effect_Volume_parameters=amount:1.5;
+
 ## Eye Blinking
 
 * **Select** the Mesh (e.g., `AnnaMesh`)
