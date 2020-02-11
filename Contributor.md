@@ -128,14 +128,14 @@ The advantage: if you switch (in future) to another game engine, you just transl
 
 The script `Tools/buildSDK.command` automatically packs a new SDK release with the following files. (Mac-only, for the moment.)
 
-Requirement. The wiki files must reside in a directory `YALLAH-wiki` at the same level of the main code repository:
+Requirement. The wiki files must reside in a directory `YALLAH.wiki` at the same level of the main code repository:
 
 ```txt
 MyCode/
-    YALLAH-git/
+    YALLAH/
         Tools/
         ...
-    YALLAH-wiki/
+    YALLAH.wiki/
         Home.md
         ...
 ```
