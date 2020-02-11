@@ -44,14 +44,14 @@ The rest of this document explains the procedure to apply the scripts to a fresh
       Tops_Diffuse.png
       Tops_Normal.png
       Shoes_Diffuse.png
-      SHoes_Normal.png
+      Shoes_Normal.png
       ...
     ```
 
-_For some assets, the normal maps might be missing._
+_For some assets, the normal maps might be missing. So you have to retrieve the normal map from the original material directory that you used when dressing your character_
 
-Actually, you can delete the textures named `human_[fe]male_diffuse/Displacement.png` because they are the same for each character.
-You can avoid replications and find a copy of them under `Scripts/mesh_utils/MBLab_textures`.
+Actually, you can delete the textures named `human_[fe]male_diffuse/displacement.png` because they are the same for each character.
+You can avoid replications because you find a copy of them under `Scripts/mesh_utils/MBLab_textures`.
 
 ## Configure textures import options
 
@@ -59,12 +59,6 @@ For each image in the newly created `texture` directory:
 
 * Do not import the alpha channel for diffuse textures
 * For normal map textures, set the image type to "normal map".
-
-Manually edit the materials:
-
-* Albedo: set the diffuse texture
-* Albedo color: (255,255,255,255)
-* Normal Map: set the normal texture
 
 ## Configure Import settings
 
@@ -93,38 +87,61 @@ Select the prefab model `/Assets/YALLAH/Characters/Anna/Anna.blend` and in the i
 
   ![Unity Import Animation](Pics/Unity-Import-Animation.png)
 
-* Manually fix some materials
+* Export the character's materials
   * By default, the materials are embedded in the character. But embedded materials are not editable. Unfortunately, we have to extract the materials and perform some manual operation.
   * Leave `Import Settings -> Materials -> Location: Use Embedded Materials`
   * **Click** `Import Settings -> Materials -> Extract Materials...` and put them in the same folder with the blend file.
 
   ![Unity Import Materials](Pics/Unity-Import-Materials.png)
 
-## Add a character
+## Fix the clothes materials
 
-Put a character in the scene, e.g., by dragging the `Anna.blend` asset in the Hierarchy Window.
+_Note, you can do this operation also later, when the chracter is visible in the scene._
 
-![Unity Hierarchy and Character](Pics/Unity-AnnaOnStage.png)
+Open the Assets's Avatar (e.g.: Anna) and go through the meshes of the clothes (e.g., Top, Shoes, Bottom, ...).
+For each of them, select the materisl and fix it:
 
-## Fix the materials (Mesh Script)
+* Albedo color: (255,255,255,255)
+* Albedo: set the diffuse texture
+  * (drag it from the "textures" directory)
+* Normal Map: set the normal texture
 
-This script will automatically adjust the materials of the character when you Start the game. In other words, when starting the game (Play), the script is procedurally performing some operation that you would need to perform by hand on every character you import in the scene.
+![Unity Fix Clothes Material](Pics/Unity-Configure-FixClothesMaterial.png)
 
-* Select the Mesh Game Object (e.g., `AnnaMesh`) (expand Object `Anna`, if needed)
-* In the inspector `Add Component`: `FixMLabMaterials.cs`.
-* From `Assets/Scripts/mesh_utils/MBLab_textures` drag the 3 following textures in the corresponding slots
-  * `human_[fe]male_diffuse`
-  * `human_[fe]male_displacement`
-  * `eyelashes_[fe]male_diffuse`
+## Fix the Hair material
 
-![Unity Configure Material Panel](Pics/Unity-Configure-MaterialsPanel.png)
+* Select the `..._DiffuseWithAlpha.png` texture:
+* In the inspector, **enable** `Alpha Is Transparency`
+* **Select** the `Hair` Mesh.
+* Set the `Albedo` texture to `..._DiffuseWithAlpha.png`.
 
-The diffuse and displacement textures are taken directly from the MBLab character generator.
-The eyelashes textures have been created from the diffuse ones in order to better render the eyelashes with the standard Unity shader in _Fade_ mode.
+Now, according to the hair model, you have two options to fix the material properties.
 
-Unfortunately, _cornea_ and _fur_ (eyelashes) must be fixed manually, as described in the two following sections.
+**Option 1**: Nice transparency, bad visibility.
 
-(The FixMLabMaterials.cs script already has the code to fix the issue, but looks like it doesn't work when exporting.)
+* Set `Rendering Mode` to `Fade`
+
+The transparency will be nice, but if you look the hair from inside the head, the backface culling will let you see outside the head.
+With some hair model and camera angles, this is not acceptable.
+
+**Option 2**: Bad transparency, good visibility.
+
+* Set `Rendering Mode` to `Cutout`
+* Set `Alpha Cutoff` to a vale as low as `0.01`
+  * This will at least adjust the rendering of hair tips
+* After putting the character in the scene:
+  * `Add Component -> DuplicateMeshFaces.cs`
+  * It will enable the visibility of the polygons from both sides after starting the game.
+
+_The `DuplicateMeshFaces.cs` doesn't work properly with transparent materials._
+
+## Fix the character's materials
+
+_Note, you can do this operation also later, when the chracter is visible in the scene._
+
+* Select the Mesh Object in your assets (e.g., `AnnaMesh`) (expand Avatar `Anna`, if needed)
+
+_The FixMLabMaterials.cs script (see later) already has the code to fix  _cornea_ and _fur_ (eyelashes), but looks like it doesn't work when exporting. Hence, unfortunately, they be fixed manually, as described in the two following sections._
 
 ### Fix Cornea
 
@@ -154,31 +171,34 @@ Unfortunately, _cornea_ and _fur_ (eyelashes) must be fixed manually, as describ
 * `Specular Highlights: off`
 * `Reflections: off`
 
-### Fix the Hair
 
-* Select the `..._DiffuseWithAlpha.png` texture:
-* In the inspector, **enable** `Alpha Is Transparency`
-* **Select** the `Hair` Mesh.
-* Set the `Albedo` texture to `..._DiffuseWithAlpha.png`.
+## Add a character to a scene
 
-Now, according to the hair model, you have two options to fix the material properties.
+Put a character in the scene, e.g., by dragging the `Anna.blend` asset in the Hierarchy Window.
 
-**Option 1**: Nice transparency, bad visibility.
+![Unity Hierarchy and Character](Pics/Unity-AnnaOnStage.png)
 
-* Set `Rendering Mode` to `Fade`
+### Create a prefab?
 
-The transparency will be nice, but if you look the hair from inside the head, the backface culling will let you see outside the head.
-With some hair model and camera angles, this is not acceptable.
+This is a good moment to save the character as a prefab, in order to have all the manual configuration done, ready to be exported as package, but before adding scripts.
 
-**Option 2**: Bad transparency, good visibility.
+_Since Unity 2018.3 you can do this using Prefab Variants. Before that, creating a prefab from a character would break the original prefab defined by the Blender import._
 
-* Set `Rendering Mode` to `Cutout`
-* Set `Alpha Cutoff` to a vale as low as `0.01`
-  * This will at least adjust the rendering of hair tips
-* `Add Component -> DuplicateMeshFaces.cs`
-  * It will enable the visibility of the polygons from both sides after starting the game.
+## Add the script to Fix the remaining materials (Mesh script)
 
-_The `DuplicateMeshFaces.cs` doesn't work properly with transparent materials._
+This script will automatically adjust the materials of the character when you Start the game. In other words, when starting the game (Play), the script is procedurally performing some operation that you would need to perform by hand on every character you import in the scene.
+
+* Select the Mesh Game Object (e.g., `AnnaMesh`) (expand Object `Anna`, if needed)
+* In the inspector `Add Component`: `FixMLabMaterials.cs`.
+* From `Assets/Scripts/mesh_utils/MBLab_textures` drag the 3 following textures in the corresponding slots
+  * `human_[fe]male_diffuse`
+  * `human_[fe]male_displacement`
+  * `eyelashes_[fe]male_diffuse`
+
+![Unity Configure Material Panel](Pics/Unity-Configure-MaterialsPanel.png)
+
+The diffuse and displacement textures are taken directly from the MBLab character generator.
+The eyelashes textures have been created from the diffuse ones in order to better render the eyelashes with the standard Unity shader in _Fade_ mode.
 
 ## Scripts for interaction with MaryTTS
 
