@@ -182,7 +182,7 @@ Put a character in the scene, e.g., by dragging the `Anna.blend` asset in the Hi
 
 This is a good moment to save the character as a prefab, in order to have all the manual configuration done, ready to be exported as package, but before adding scripts.
 
-_Since Unity 2018.3 you can do this using Prefab Variants. Before that, creating a prefab from a character would break the original prefab defined by the Blender import._
+_Since Unity 2018.3 you can do this using Prefab Variants. Before that, creating a prefab from a character would break the original prefab defined by the Blender import. See: <https://docs.unity3d.com/Manual/PrefabVariants.html>_
 
 ## Add the script to Fix the remaining materials (Mesh script)
 
