@@ -57,7 +57,7 @@ You can avoid replications and find a copy of them under `Scripts/mesh_utils/MBL
 
 For each image in the newly created `texture` directory:
 
-* Do not import the alpha channel for diffuse textures
+* Do not import the alpha channel for diffuse textures `Alpha source: None`
 * For normal map textures, set the image type to "normal map".
 
 Manually edit the materials:
