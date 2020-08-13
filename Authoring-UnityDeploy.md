@@ -132,6 +132,8 @@ With some hair model and camera angles, this is not acceptable.
 * After putting the character in the scene:
   * `Add Component -> DuplicateMeshFaces.cs`
   * It will enable the visibility of the polygons from both sides after starting the game.
+  * If you use Unity 2019 you can get: `Not allowed to access triangles/indices on mesh 'Hair(Clone)' (isReadable is false; Read/Write must be enabled in import settings)`.
+    * To solve, go back to the `Model` import panel and check `Read/Write Enabled`.
 
 _The `DuplicateMeshFaces.cs` doesn't work properly with transparent materials._
 
@@ -141,7 +143,7 @@ _Note, you can do this operation also later, when the chracter is visible in the
 
 * Select the Mesh Object in your assets (e.g., `AnnaMesh`) (expand Avatar `Anna`, if needed)
 
-_The FixMLabMaterials.cs script (see later) already has the code to fix  _cornea_ and _fur_ (eyelashes), but looks like it doesn't work when exporting. Hence, unfortunately, they be fixed manually, as described in the two following sections._
+_The FixMLabMaterials.cs script (see later) already has the code to fix  _cornea_ and _fur_ (eyelashes), but looks like it doesn't work when exporting. Hence, unfortunately, they need to be fixed manually, as described in the two following sections._
 
 ### Fix Cornea
 
@@ -303,3 +305,16 @@ Configure:
 * `Rotation Threshold Degs` tolerance, in degrees, in the alignment with the target. Too small values might lead to infinite attempts to orient towards the target.
 
 To test the locomotion, at runtime, manually insert the coordinates of the `Target Position` and click on the `Force Start`.
+
+If you get the Animator `CharAnimationController` from the source instead than from a Unity package, you will need to configure the Animation States to point to a set of _DUMMY_ animations. The name of this dummies is used to set on-the-fly (programmatically) the animation in the state.
+
+Select the avatar and open an `Animator` tab, and set the states to use the speficied dummies:
+
+* Base Layer:
+  * Idle state: DUMMY_STATIC_POSE_ANIMATION
+  * CurrentActionState: DUMMY_CURRENT_ANIMATION
+  * AmbientState: DUMMY: IDLE_AMBIENT_ANIMATION
+* Locomotion Layer:
+  * Inactive: leave None (Motion)
+  * Set the four motions of the WalkBlendTree to IDLE_AMBIENT_ANIMATION DUMMY_WALK_CYCLE_ANIMATION, DUMMY_TURN_RIGHT_ANIMATION, DUMMY_TURN_LEFT_ANIMATION, as shown below
+  * ![Animator Locomotion Configuration](Pics/Unity-AnimatorConfigurationLocomotion.png)
