@@ -40,7 +40,7 @@ When developing a new feature, you have two options:
 
 1. Develop the new feature directly in the Unity project `UnityProjects/YallahTestbed`;
 2. Deploy a new character into a new Unity project and there develop the new feature.
-  * In this case, after testing the new feature, you might want to port the changes back to the git TestBed project. To check the difference between the two script trees, you can invoke: `diff -r -x "*.meta"  Scripts/ ../../path/back/to/UnityProjects/YallahTestbed/Assets/YALLAH/Scripts/ |less`
+   * In this case, after testing the new feature, you might want to port the changes back to the git TestBed project. To check the difference between the two script trees, you can invoke: `diff -r -x "*.meta"  Scripts/ ../../path/back/to/UnityProjects/YallahTestbed/Assets/YALLAH/Scripts/ |less`
 
 ## Documentation
 
