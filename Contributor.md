@@ -36,8 +36,11 @@ Then, install all needed editors (many). We suggest the following tools:
 * The Blender add-on "ManuelBastioniLab"
   * Version 1.6.1a. You can find a stored version here: <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn>
 
+When developing a new feature, you have two options:
 
-
+1. Develop the new feature directly in the Unity project `UnityProjects/YallahTestbed`;
+2. Deploy a new character into a new Unity project and there develop the new feature.
+  * In this case, after testing the new feature, you might want to port the changes back to the git TestBed project. To check the difference between the two script trees, you can invoke: `diff -r -x "*.meta"  Scripts/ ../../path/back/to/UnityProjects/YallahTestbed/Assets/YALLAH/Scripts/ |less`
 
 ## Documentation
 
@@ -103,6 +106,8 @@ This is a list of things to change when you update to a new version of MBLab
   If, between versions of MBLab, the list of the phonemes changes, this map has to be updated accordingly.
   
 ## Design patterns
+
+A description of the design patterns used in this software package can be found in the following scientific publication: <https://www.researchgate.net/publication/333653249_Yet_another_low-level_agent_handler>
 
 TODO: Adapter, Facade, ...
 
