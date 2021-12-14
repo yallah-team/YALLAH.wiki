@@ -32,7 +32,7 @@ Then, install all needed editors (many). We suggest the following tools:
   * Setup a new project interpreter using the python interpreter embedde in Blender (See the BlenderProjectTemplate project <https://github.com/fnunnari/BlenderProjectTemplate>, README section "Configure the python interpreter").
   * In the project tree: BlenderScripts/addons -> right click -> Mark Directory as ... -> Sources Root
 * Unity 3D editor LTS: <https://unity3d.com/unity/qa/lts-releases>
-  * Currently suported 2018.4 LTS
+  * Currently suported 2020.3 LTS
 * The Blender add-on "ManuelBastioniLab"
   * Version 1.6.1a. You can find a stored version here: <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn>
 
