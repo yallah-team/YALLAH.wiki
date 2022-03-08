@@ -29,14 +29,14 @@ Then, a set of scripts must be executed. Each script fixes a specific aspect of 
 * Install the [Blender](https://www.blender.org/) 3D authoring software (tested with **v2.93.5**).
 
 * Install the [MB-Lab](https://mblab.dev) addon for Blender and enable it (tested with [**v1.7.8.5**].
-  ![MBLab Addon](Pics/Blender-ScreenShot-MBLabAddon.png "MBLab Addon")
+  ![MBLab Addon](Authoring-CharacterCreation-Pics/Blender-MBLabAddon.png "MBLab Addon")
 
     * (To learn how to install Blender addons: <https://docs.blender.org/manual/en/latest/editors/preferences/addons.html>)
 
 * Download the YALLAH SDK `YALLAH_SDK-yymmdd.zip` from <https://cloud.dfki.de/owncloud/index.php/s/WxjR8X4MH7qGtxn> and extract it;
 * Install and enable the `yallah` Blender add-on.
 
-  ![Yallah Addon](Pics/Blender-ScreenShot-YallahAddon.png "Yallah Addon")
+  ![Yallah Addon](Authoring-CharacterCreation-Pics/Blender-YallahAddon.png "Yallah Addon")
 
 * Download the `YALLAH-Assets-YYMMDD.zip` if you want to provide your character with clothes and animations.
 
@@ -49,7 +49,7 @@ If this example we will follow with the name `Anna`.
 ## Generate the character
 
 * Create a character using ManuelBastioniLab.
-  * ![MB-Lab Initialization panel](Pics/Blender-ScreenShot-MBLab-InitPanel.png)
+  * ![MB-Lab Initialization panel](Authoring-CharacterCreation-Pics/Blender-MBLab-InitPanel.png)
   * In the 3D View, locate the tab `MB-Lab` in the (left) tool panel
   * **Select** either `Cuacasian female` (F_CA01) or `Caucasian male` (M_CA01)
   * **Uncheck** the option `Use Cycles engine`
@@ -74,7 +74,7 @@ Please, refer to the [MB-Lab Documentation](https://mb-lab-docs.readthedocs.io/e
 * **Uncheck** `Remove modifirers`
 * **Type** The name of your character as prefix, e.g.: `Prefix: Anna`
 * **Click** `Finalize`
-* ![ManuelBastioniLab Finalization Panel](Pics/Blender-ScreenShot-MBLabFinalizationPanel.png "ManuelBastioniLab Finalization panel")
+* ![ManuelBastioniLab Finalization Panel](Authoring-CharacterCreation-Pics/Blender-MBLabFinalizationPanel.png "ManuelBastioniLab Finalization panel")
 
 _P.S.: It is very important that you **do not** save the Blender scene with the same name of the Armature object.
 If you name, e.g., the scene `Anna_armature.blend` and the armature `Anna_armature`, Unity is going to mess up with the animation system!_
@@ -100,7 +100,7 @@ We offer a `Setup a MBLab character` Operator that applies **all** of the sub-st
 * Go to the `Yallah` tools panel
 * **Select** the mesh object (e.g., `Anna_body`)
 * **Click** on `Setup a MBLab character`
-* ![Yallah Setup](Pics/Blender-ScreenShot-YallahSetupPanel.png)
+* ![Yallah Setup](Authoring-CharacterCreation-Pics/Blender-YallahSetupPanel.png)
 
 If you need to skip some of the preparation steps, or if you want to have an idea of what happens to your character, the following subsections document all the steps performed by the Setup script.
 If you don't need special customizations or optimization, just skip to the next section.
@@ -161,7 +161,7 @@ We create an action named `A-Pose`, which is composed of a single keyframe at po
 * **Select the armature object** and stay in Object Mode.
 * Invoke the operator `bpy.ops.yallah.create_apose_action()`
 
-![The automatically generated A-Pose](Pics/Blender-ScreenShot-APose.png)
+![The automatically generated A-Pose](Authoring-CharacterCreation-Pics/Blender-APose.png)
 
 ## Import clothes (Optional)
 
@@ -177,10 +177,10 @@ For each piece of clothes you want to add:
   * During the selection, enter the scene (remember, a _.blend_ file is seen as a directory), enter the `Object` directory
   * **Select** the piece of clothes you want to add (e.g., _Bottoms_, _Tops_, and _Shoes_. Shift+click for multiple selection).
   * **Click** `Append from Library`
-  * ![Appending Clothes](Pics/Blender-ScreenShot-AppendingClothes.png)
+  * ![Appending Clothes](Authoring-CharacterCreation-Pics/Blender-AppendingClothes.png)
 * Configure the clothes:
   * Set the parent of the clothes object (e.g., `Bottoms`) to the Armature object (e.g., `Anna_armature`)
-  * ![Parenting Clothes](Pics/Blender-ScreenShot-ParentingClothes.png)
+  * ![Parenting Clothes](Authoring-CharacterCreation-Pics/Blender-ParentingClothes.png)
 * Fit the clothes to the character:
   * Open the `ManuelBastionLIB` tab and the panel `AFTER-CREATION TOOLS -> PROXY FITTING`
   * **Select** the `Character` mesh (e.g., `Anna_body`)
@@ -188,12 +188,12 @@ For each piece of clothes you want to add:
   * Leave `Offset: 0` and `Influence: 20`
   * **Select** `Fit Proxy`
     * This will also automatically add an Armature modifier to the fitted object (e..g, Bottoms).
-  * ![Proxy Fitting for the Clothes](Pics/Blender-ScreenShot-ProxyFitting.png)
+  * ![Proxy Fitting for the Clothes](Authoring-CharacterCreation-Pics/Blender-ProxyFitting.png)
 * Repeat for each piece of clothes you want to add.
 
 By selecting the armature in Pose mode, you can now verify that the clothes move together with the body.
 
-![Clothes fitted and animated](Pics/Blender-ScreenShot-MBLabClothesFittedAndAnimated.png)
+![Clothes fitted and animated](Authoring-CharacterCreation-Pics/Blender-MBLabClothesFittedAndAnimated.png)
 
 ## Import Hair (Optional)
 
@@ -212,11 +212,11 @@ It has the double advantage to avoid skin-clothes compenetration and increases t
 
 * **Select** the mesh object (e.g., `Anna_body`)
 * **Go to** the Yallah panel and **Click** `Load Clothes Vertex Groups`
-* ![Clothes Vertex Groups](Pics/Blender-ScreenShot-ClothesMaskVertexGroups.png)
+* ![Clothes Vertex Groups](Authoring-CharacterCreation-Pics/Blender-ClothesMaskVertexGroups.png)
 * **Enter edit mode** and use the vertex groups to quickly select the vertex type that you want to delete.
 * **ATTENTION!** According to the type of clothes that you use, more or less vertices must be deleted. Very likely, you **MUST** manually customize the vertex selection.
 
-![Removing Hidden Vertices](Pics/Blender-ScreenShot-RemovingVertices.png)
+![Removing Hidden Vertices](Authoring-CharacterCreation-Pics/Blender-RemovingVertices.png)
 
 _(It is also possible to take advantage of MBLab automatic vertex masking system, which automatically detects the vertices under the clothes.
 But in this case you will delete only a limited set of vertices.)_
@@ -252,7 +252,7 @@ We have a comfortable Button for this:
 
 * Select the armature.
 * **Click** on the `Set 'F' (dumy user) to all actions`
-* ![Yallah Armature Panel](Pics/Blender-ScreenShot-YallahArmaturePanel.png) ![Imported animations list](Pics/Blender-ScreenShot-ImportedAnimations.png)
+* ![Yallah Armature Panel](Authoring-CharacterCreation-Pics/Blender-YallahArmaturePanel.png) ![Imported animations list](Authoring-CharacterCreation-Pics/Blender-ImportedAnimations.png)
 
 ## Pack and Save
 
@@ -272,6 +272,8 @@ The most reliable way to use a Blender character in Unity is to first export it 
   * Apply modifiers option prevent exporting shape keys. This is the most important option that a user should untick in FBX export menu;
   * Leaf bones are not needed for Unity;
   * (Optional) Copy path will copy all materials to the path since we are exporting a binary FBX.
+  * ![FBX Export Options](Authoring-CharacterCreation-Pics/Blender-FBXExportConfig-top.png)
+  * ![FBX Export Options](Authoring-CharacterCreation-Pics/Blender-FBXExportConfig-bottom.png)
 
 
 ## Final Remarks
