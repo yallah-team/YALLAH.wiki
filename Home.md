@@ -22,5 +22,6 @@ This manual is divided in several sections:
     * The [Unity Deploy Manual](Authoring-UnityDeploy) explains how to transfer a character in Unity.
 2. for 3D Developers:
     * The [Unity API Manual](Developer-UnityAPI) is the reference for C# developers who want to script the real-time behavior of YALLAH characters in Unity.
+    * The [Command Line Options List](Command-Line-Options) lists the options that can be specified, in desktop apps, as command line parameters to override default values without rebuilding the Unity App.
 3. for 3D Researchers, YALLAH programmers:
     * The [Contributor Manual](Contributor) is for developers and researchers who want to contribute to the YALLAH project. This manual gives the guidelines to develop new motion controllers.
